@@ -1,0 +1,40 @@
+modules = ["python-3.11"]
+[agent]
+expertMode = true
+integrations = ["python_xai:1.0.0", "python_gemini:1.0.0", "python_openai:1.0.0"]
+
+[nix]
+channel = "stable-25_05"
+packages = ["fontconfig", "freetype", "ghostscript", "glib", "harfbuzz", "lcms2", "libimagequant", "libjpeg", "libtiff", "libwebp", "libxcrypt", "openjpeg", "pango", "tcl", "tk", "zlib"]
+
+[workflows]
+runButton = "GuideFarm Full Stack"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "GuideFarm Bot"
+
+[[workflows.workflow]]
+name = "GuideFarm Bot"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python main.py"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow]]
+name = "GuideFarm Full Stack"
+author = 49025624
+mode = "sequential"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python main.py"
